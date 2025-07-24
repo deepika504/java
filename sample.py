@@ -1,0 +1,1 @@
+print("Welcome to first class of DevOps course")
