@@ -1,0 +1,79 @@
+<html>
+<head>
+<title>Registration</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+.form-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    margin: auto;
+}
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    color: white;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 4px;
+}
+p {
+    color: red;
+}
+</style>
+
+</head>
+<body>
+
+<div class="form-container">
+<h2>Registration Form</h2>
+
+<input type="text" id="name" placeholder="Enter your name"><br>
+<input type="text" id="mobile" placeholder="Enter your mobile"><br>
+<input type="text" id="email" placeholder="Enter your email"><br>
+
+<button onclick="validateForm()">Submit</button>
+<p id="result"></p>
+</div>
+
+<script>
+function validateForm() {
+    const name = document.getElementById("name").value;
+    const mobile = document.getElementById("mobile").value;
+    const email = document.getElementById("email").value;
+    const result = document.getElementById("result");
+
+    // Name Validation
+    if (name.length < 6 || !/^[A-Za-z]/.test(name)) 
+        return result.innerHTML = "Name must start with a letter and be at least 6 characters long.";
+
+    // Mobile Validation
+    if (mobile.length !== 10 || isNaN(mobile)) 
+        return result.innerHTML = "Mobile number must be exactly 10 digits.";
+
+    // Email Validation
+    if (!email.includes("@") || !email.includes(".")) 
+        return result.innerHTML = "Email must contain @ and .";
+
+    result.innerHTML = "Registration Successful!";
+    result.style.color = "green";
+}
+</script>
+
+</body>
+</html>

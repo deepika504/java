@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Number Operations</title>
+</head>
+<body>
+
+<h2>Number Operations</h2>
+
+<!-- Input for Number -->
+<label for="number">Enter a number: </label>
+<input type="number" id="number">
+
+<!-- Buttons -->
+<button onclick="factorial()">Factorial</button>
+<button onclick="fibonacci()">Fibonacci</button>
+<button onclick="primes()">Prime Numbers</button>
+<button onclick="palindrome()">Palindrome</button>
+
+<h3>Results:</h3>
+<p><span id="result"></span></p>
+
+<script>
+// Factorial Function
+function factorial() {
+    var num = document.getElementById("number").value;
+    var result = 1;
+    for (var i = 1; i <= num; i++) result *= i;
+    document.getElementById("result").innerText = "Factorial: " + result;
+}
+
+// Fibonacci Function
+function fibonacci() {
+    var num = document.getElementById("number").value;
+    var fib = [0, 1];
+    for (var i = 2; i < num; i++) fib.push(fib[i - 1] + fib[i - 2]);
+    document.getElementById("result").innerText = "Fibonacci: " + fib.join(", ");
+}
+
+// Prime Numbers Function
+function primes() {
+    var num = document.getElementById("number").value;
+    var primes = [];
+    for (var i = 2; i <= num; i++) if (isPrime(i)) primes.push(i);
+    document.getElementById("result").innerText = "Primes: " + primes.join(", ");
+}
+
+function isPrime(n) {
+    for (var i = 2; i < n; i++) if (n % i === 0) return false;
+    return n > 1;
+}
+
+// Palindrome Function
+function palindrome() {
+    var num = document.getElementById("number").value;
+    var str = num.toString();
+    var reverse = str.split("").reverse().join("");
+    document.getElementById("result").innerText = (str === reverse) 
+        ? "Palindrome: Yes" 
+        : "Palindrome: No";
+}
+</script>
+
+</body>
+</html>
